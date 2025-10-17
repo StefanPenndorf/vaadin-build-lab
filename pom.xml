@@ -21,16 +21,6 @@
         <version>3.5.6</version>
     </parent>
 
-    <repositories>
-        <repository>
-            <id>Vaadin Directory</id>
-            <url>https://maven.vaadin.com/vaadin-addons</url>
-            <snapshots>
-                <enabled>false</enabled>
-            </snapshots>
-        </repository>
-    </repositories>
-
     <dependencyManagement>
         <dependencies>
             <dependency>
@@ -47,7 +37,7 @@
         <dependency>
             <groupId>com.vaadin</groupId>
             <!-- Replace artifactId with vaadin-core to use only free components -->
-            <artifactId>vaadin</artifactId>
+            <artifactId>vaadin-core</artifactId>
         </dependency>
         <dependency>
             <groupId>com.vaadin</groupId>
@@ -164,6 +154,13 @@
                         <groupId>com.vaadin</groupId>
                         <artifactId>vaadin-maven-plugin</artifactId>
                         <version>${vaadin.version}</version>
+                        <configuration>
+                            <!-- To always force an optimized production bundle build set this configuration to 'true' -->
+                            <!-- To possibly use the pre-compiled production bundle remove or set to 'false' -->
+                            <forceProductionBuild>true</forceProductionBuild>
+                            <!-- To have reproducible build by running 'npm ci' -->
+                            <ciBuild>true</ciBuild>
+                        </configuration>
                         <executions>
                             <execution>
                                 <goals>
