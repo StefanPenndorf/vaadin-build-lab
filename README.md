@@ -2,6 +2,14 @@
 
 This project demonstrates how to properly configure a Vaadin application with Spring Boot, focusing on Maven dependency management, the Vaadin Maven plugin, and build optimization strategies.
 
+Available Examples:
+
+- [main branch](https://github.com/SebastianKuehnau/vaadin-build-lab): Spring Boot project (you are here)
+- [cdi branch](https://github.com/SebastianKuehnau/vaadin-build-lab/tree/cdi): CDI/Jakarta EE project
+- [plain branch](https://github.com/SebastianKuehnau/vaadin-build-lab/tree/plain): Plain Servlet project
+
+Switch branches to explore different deployment scenarios with the same build configuration principles.
+
 ## What This Project Demonstrates
 
 - **Vaadin Core Package**: Uses only non-commercial, open-source Vaadin components
