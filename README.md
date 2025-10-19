@@ -1,7 +1,16 @@
 # Vaadin Build Lab
 
-This project can be used as a starting point to create your own Vaadin application with Spring Boot.
-It contains all the necessary configuration and some placeholder files to get you started.
+This project demonstrates how to properly configure a Vaadin application with Spring Boot, focusing on Maven dependency management, the Vaadin Maven plugin, and build optimization strategies.
+
+## What This Project Demonstrates
+
+- **Vaadin Core Package**: Uses only non-commercial, open-source Vaadin components
+- **Production Build Optimization**: Excludes `vaadin-dev` dependencies in production for smaller bundle size and faster startup
+- **Reproducible Builds**: Vaadin Maven plugin configured to ensure fresh, reproducible production builds
+- **Hot Deployment**: Includes a client-side component (MWC Slider) to demonstrate frontend development workflow
+- **Build Process Visibility**: Helps you understand when and how files are generated during the Vaadin build process
+
+![Browser Debug](browser-debug.png)
 
 ## Running the application
 
@@ -12,9 +21,19 @@ For more information on installing in various IDEs, see [how to import Vaadin pr
 
 If you install the Vaadin plugin for IntelliJ, you should instead launch the `Application` class using "Debug using HotswapAgent" to see updates in the Java code immediately reflected in the browser.
 
+### Enabling Hot Deployment
+
+To start the frontend development server with live reload:
+
+1. Open `src/main/resources/application.properties`
+2. Set `vaadin.frontend.hotdeploy=true`
+3. Restart the application
+
+Changes to frontend code will now be reflected immediately without a full rebuild. Test this with the included MWC Slider component in the HelloVaadinView.java.
+
 ## Deploying to Production
 
-The project is a standard Maven project. To create a production build, call 
+The project is a standard Maven project. To create a production build, call
 
 ```
 ./mvnw clean package -Pproduction
@@ -22,8 +41,11 @@ The project is a standard Maven project. To create a production build, call
 
 If you have Maven globally installed, you can replace `./mvnw` with `mvn`.
 
-This will build a JAR file with all the dependencies and front-end resources,ready to be run. The file can be found in the `target` folder after the build completes.
-You then launch the application using 
+This will build a JAR file with all the dependencies and front-end resources, ready to be run. The file can be found in the `target` folder after the build completes.
+
+Note: The production profile excludes `vaadin-dev` dependencies, resulting in a leaner application bundle.
+
+You then launch the application using
 ```
 java -jar target/build-lab-1.0-SNAPSHOT.jar
 ```
@@ -36,16 +58,19 @@ java -jar target/build-lab-1.0-SNAPSHOT.jar
 - `views` package in `src/main/java` contains the server-side Java views of your application.
 - `views` folder in `src/main/frontend` contains the client-side JavaScript views of your application.
 - `themes` folder in `src/main/frontend` contains the custom CSS styles.
+- `pom.xml` contains the Vaadin dependency configuration and Maven plugin settings - study this to understand build optimization strategies.
+
+## Experimenting with the Build Process
+
+Try different configurations to observe the build behavior:
+- Run with and without the production profile
+- Toggle hot deployment on/off
+- Inspect generated files in `target/frontend` and `target/classes`
+- Compare startup times between development and production modes
 
 ## Useful links
 
-- Read the documentation at [vaadin.com/docs](https://vaadin.com/docs).
-- Follow the tutorial at [vaadin.com/docs/latest/tutorial/overview](https://vaadin.com/docs/latest/tutorial/overview).
-- Create new projects at [start.vaadin.com](https://start.vaadin.com/).
-- Search UI components and their usage examples at [vaadin.com/docs/latest/components](https://vaadin.com/docs/latest/components).
-- View use case applications that demonstrate Vaadin capabilities at [vaadin.com/examples-and-demos](https://vaadin.com/examples-and-demos).
-- Build any UI without custom CSS by discovering Vaadin's set of [CSS utility classes](https://vaadin.com/docs/styling/lumo/utility-classes). 
-- Find a collection of solutions to common use cases at [cookbook.vaadin.com](https://cookbook.vaadin.com/).
-- Find add-ons at [vaadin.com/directory](https://vaadin.com/directory).
-- Ask questions on [Stack Overflow](https://stackoverflow.com/questions/tagged/vaadin) or join our [Forum](https://vaadin.com/forum).
-- Report issues, create pull requests in [GitHub](https://github.com/vaadin).
+- [Vaadin Plugin Properties](https://vaadin.com/docs/latest/flow/configuration/properties#vaadin-plugin-properties)
+- [Production Mode Configuration](https://vaadin.com/docs/latest/flow/production)
+- [Development Mode](https://vaadin.com/docs/latest/flow/configuration/development-mode)
+- [Live Reload](https://vaadin.com/docs/latest/flow/configuration/live-reload)
