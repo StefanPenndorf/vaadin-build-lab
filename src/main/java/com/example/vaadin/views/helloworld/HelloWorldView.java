@@ -3,6 +3,7 @@ package com.example.vaadin.views.helloworld;
 import com.vaadin.flow.component.Key;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.notification.Notification;
+import com.vaadin.flow.component.notification.NotificationVariant;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.router.Menu;
@@ -27,10 +28,22 @@ public class HelloWorldView extends HorizontalLayout {
         sayHello.addClickShortcut(Key.ENTER);
 
         setMargin(true);
-        setVerticalComponentAlignment(Alignment.END, name, sayHello);
+        setDefaultVerticalComponentAlignment(Alignment.BASELINE);
 
         add(name, sayHello);
 
-        add(new MyComponent());
+        ReactSlider reactSlider = new ReactSlider();
+
+        var notification = new Notification();
+        notification.addThemeVariants(NotificationVariant.LUMO_PRIMARY);
+        notification.setPosition(Notification.Position.BOTTOM_CENTER);
+        notification.setDuration(5000);
+
+        reactSlider.addValueChangeListener(number -> {
+            notification.setText(String.valueOf(number));
+            notification.open();
+        });
+
+        add(reactSlider);
     }
 }

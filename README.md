@@ -15,7 +15,7 @@ Switch branches to explore different deployment scenarios with the same build co
 - **Vaadin Core Package**: Uses only non-commercial, open-source Vaadin components
 - **Production Build Optimization**: Excludes `vaadin-dev` dependencies in production for smaller bundle size and faster startup
 - **Reproducible Builds**: Vaadin Maven plugin configured to ensure fresh, reproducible production builds
-- **Hot Deployment**: Includes a client-side component (MWC Slider) to demonstrate frontend development workflow
+- **Hot Deployment**: Includes a client-side component (React Slider) to demonstrate frontend development workflow
 - **Build Process Visibility**: Helps you understand when and how files are generated during the Vaadin build process
 
 ![Browser Debug](browser-debug.png)
@@ -37,7 +37,11 @@ To start the frontend development server with live reload:
 2. Set `vaadin.frontend.hotdeploy=true`
 3. Restart the application
 
-Changes to frontend code will now be reflected immediately without a full rebuild. Test this with the included MWC Slider component in the HelloVaadinView.java.
+Changes to frontend code will now be reflected immediately without a full rebuild. Test this with the included React Slider component in the HelloVaadinView.java.
+
+Furthermore, this setting makes the client-side sources from the frontend directory visible in the browser's Developer Tools, and current values can be retrieved for debugging purposes.
+
+![Browser Sources](browser-sources.png)
 
 ## Deploying to Production
 
