@@ -159,8 +159,7 @@
                             <!-- To possibly use the pre-compiled production bundle remove or set to 'false' -->
                             <forceProductionBuild>true</forceProductionBuild>
                             <!-- To have reproducible build by running 'npm ci' -->
-                            <cleanFrontendFiles>false</cleanFrontendFiles>
-<!--                            <ciBuild>true</ciBuild>-->
+                            <ciBuild>true</ciBuild>
                         </configuration>
                         <executions>
                             <execution>
@@ -168,6 +167,40 @@
                                     <goal>build-frontend</goal>
                                 </goals>
                                 <phase>compile</phase>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+        <profile>
+            <id>update-vaadin</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>com.vaadin</groupId>
+                        <artifactId>vaadin-maven-plugin</artifactId>
+                        <version>${vaadin.version}</version>
+                        <configuration>
+                            <!-- To always force an optimized production bundle build set this configuration to 'true' -->
+                            <!-- To possibly use the pre-compiled production bundle remove or set to 'false' -->
+                            <forceProductionBuild>true</forceProductionBuild>
+                            <cleanFrontendFiles>false</cleanFrontendFiles>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <id>rebuild-package-lock-json</id>
+                                <goals>
+                                    <goal>build-frontend</goal>
+                                </goals>
+                                <phase>compile</phase>
+                            </execution>
+                            <execution>
+                                <id>clean-frontend-files</id>
+                                <goals>
+                                    <goal>clean-frontend</goal>
+                                </goals>
                             </execution>
                         </executions>
                     </plugin>
