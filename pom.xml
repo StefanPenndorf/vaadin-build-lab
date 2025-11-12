@@ -18,6 +18,9 @@
         <!-- Overwriting Spring Boot Dependency Management here -->
         <opentelemetry.version>1.53.0</opentelemetry.version>
         <commons-lang3.version>3.18.0</commons-lang3.version>
+
+        <!-- Resolve Third Party Dependency Conflicts -->
+        <classgraph.version>4.8.179</classgraph.version>
     </properties>
 
     <parent>
@@ -43,6 +46,11 @@
             <groupId>com.vaadin</groupId>
             <!-- Replace artifactId with vaadin-core to use only free components -->
             <artifactId>vaadin-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.github.classgraph</groupId>
+            <artifactId>classgraph</artifactId>
+            <version>${classgraph.version}</version>
         </dependency>
         <dependency>
             <groupId>com.vaadin</groupId>
