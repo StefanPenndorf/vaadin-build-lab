@@ -13,6 +13,11 @@
     <properties>
         <java.version>21</java.version>
         <vaadin.version>24.9.3</vaadin.version>
+
+        <!-- Upgrade Versions where Vaadin has newer dependencies than Spring Boot -->
+        <!-- Overwriting Spring Boot Dependency Management here -->
+        <opentelemetry.version>1.53.0</opentelemetry.version>
+        <commons-lang3.version>3.18.0</commons-lang3.version>
     </properties>
 
     <parent>
@@ -128,6 +133,29 @@
                     </execution>
                 </executions>
             </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <version>3.6.0</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <requireUpperBoundDeps>
+                                    <!-- Defaults to test,provided but test dependencies are included in dependency resolution algorithm -->
+                                    <!-- If a test dependency has a shorter path to a transitive dependency which is also used in production the version of the
+                                         test dependency wins even if it is lower as the production dependency -->
+                                    <excludedScopes>provided</excludedScopes>
+                                </requireUpperBoundDeps>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
         </plugins>
     </build>
 
@@ -159,7 +187,7 @@
                             <!-- To possibly use the pre-compiled production bundle remove or set to 'false' -->
                             <forceProductionBuild>true</forceProductionBuild>
                             <!-- To have reproducible build by running 'npm ci' -->
-                            <ciBuild>true</ciBuild>
+                            <!--                            <ciBuild>true</ciBuild>-->
                         </configuration>
                         <executions>
                             <execution>
